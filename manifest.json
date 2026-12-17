@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Network Request Base64 Decoder",
-  "version": "1.2",
+  "version": "1.2.0",
   "description": "自动拦截和解码网络请求中的 base64 编码数据",
   "permissions": [
     "storage",
@@ -11,7 +11,21 @@
   "host_permissions": [
     "<all_urls>"
   ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "64": "assets/icon64.png",
+    "128": "assets/icon128.png"
+  },
   "action": {
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png",
+      "64": "assets/icon64.png",
+      "128": "assets/icon128.png"
+    },
     "default_popup": "popup/popup.html",
     "default_title": "Network Request Decoder"
   },
@@ -21,8 +35,8 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content.js"],
-      "run_at": "document_start"
+      "js": ["utils.js", "overlay.js"],
+      "run_at": "document_idle"
     }
   ],
   "devtools_page": "devtools/devtools.html"
